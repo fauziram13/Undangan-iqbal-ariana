@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee6f5">
+<title>Birthday Party Mohamad Iqbal & Arisan Ariana</title>
+<style>
+:root{--ink:#493b55;--muted:#796d82;--lilac:#bca6cf;--pale:#f7f2fa;--line:#e8dfee}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f8f4fa,#eee6f5);color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;padding:22px}
+.card{width:min(100%,520px);background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:26px;box-shadow:0 18px 55px rgba(78,56,91,.12);overflow:hidden;text-align:center}
+.top{padding:38px 25px 24px;background:radial-gradient(circle at 50% 0%,#fff 0,#f7f1fa 70%)}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#917ba3}
+h1{font-size:clamp(30px,8vw,43px);line-height:1.12;font-weight:normal;margin:18px 0 10px}
+.amp{font-style:italic;color:#a58bb9}
+.subtitle{font-size:17px;color:var(--muted);font-style:italic}
+.rule{width:65px;height:1px;background:#cbb8d8;margin:23px auto}
+.body{padding:8px 28px 32px}
+.dear{font-size:18px;font-style:italic;margin:10px 0 20px}
+.invite{font-size:16px;line-height:1.7;color:#685b70}
+.details{margin:24px 0;padding:20px 15px;background:var(--pale);border-radius:18px;font-family:Arial,sans-serif}
+.detail{margin:12px 0}
+.label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#927da2;margin-bottom:5px}
+.value{font-size:15px;line-height:1.5;color:#51445d}
+.dress{display:inline-block;margin-top:6px;padding:8px 18px;border:1px solid #d9c9e4;border-radius:30px;color:#715b83;font-size:13px;letter-spacing:1px}
+.actions{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+a.btn{display:block;text-decoration:none;padding:14px 18px;border-radius:30px;font:13px Arial,sans-serif;letter-spacing:.5px}
+.primary{background:#8f75a5;color:white}
+.secondary{border:1px solid #d8c9e2;color:#715b83;background:white}
+.footer{font-size:13px;font-style:italic;color:#94869c;margin-top:24px;line-height:1.6}
+.small{font:11px Arial,sans-serif;color:#9b8da3;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <section class="top">
+    <div class="eyebrow">A special celebration</div>
+    <h1>Birthday Party<br><span class="amp">&</span> Arisan</h1>
+    <div class="subtitle">Mohamad Iqbal & Ariana</div>
+    <div class="rule"></div>
+  </section>
+  <section class="body">
+    <div class="dear" id="guest">Dear You,</div>
+    <p class="invite">Dengan penuh kebahagiaan, kami mengundang kamu untuk hadir dan berbagi momen istimewa dalam perayaan ulang tahun Mohamad Iqbal sekaligus acara arisan Ariana.</p>
+    <div class="details">
+      <div class="detail"><div class="label">Hari & Tanggal</div><div class="value">Sabtu, 9 Januari 2027</div></div>
+      <div class="detail"><div class="label">Waktu</div><div class="value">19.00 – 00.00 WIB</div></div>
+      <div class="detail"><div class="label">Lokasi</div><div class="value">Ruds<br>Dekat SMA 48</div></div>
+      <div class="detail"><div class="label">Dress Code</div><div class="dress">LILAC</div></div>
+    </div>
+    <p class="invite">Kehadiranmu akan menjadi kebahagiaan tersendiri bagi kami. Sampai bertemu!</p>
+    <div class="actions">
+      <a class="btn primary" id="rsvp" href="#" target="_blank" rel="noopener">Konfirmasi Kehadiran via WhatsApp</a>
+      <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Ruds+dekat+SMA+48+Jakarta" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
+    </div>
+    <div class="footer">With love,<br>Mohamad Iqbal & Ariana</div>
+    <div class="small">Mohon konfirmasi kehadiran melalui WhatsApp.</div>
+  </section>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const rawName = params.get('to') || '';
+const name = rawName.trim();
+const guest = document.getElementById('guest');
+guest.textContent = name ? `Dear ${name},` : 'Dear You,';
+const phone = '6288808080212';
+const message = `Halo, saya ${name || '[Nama]'}, ingin mengonfirmasi kehadiran untuk Birthday Party Mohamad Iqbal & Arisan Ariana pada 9 Januari 2027.`;
+document.getElementById('rsvp').href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+</script>
+</body>
+</html>
